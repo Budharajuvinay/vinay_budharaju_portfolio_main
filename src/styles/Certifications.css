@@ -1,0 +1,124 @@
+.certifications-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.cert-yt-card {
+  min-width: 0;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--card-shadow);
+  padding: 0;
+  overflow: hidden;
+}
+
+.cert-yt-card:hover,
+.cert-yt-card:focus-within {
+  transform: translateY(-4px);
+}
+
+.cert-image-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: var(--bg-media);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.cert-visual-img,
+.cert-visual-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition:
+    transform 420ms var(--ease-out-expo),
+    filter 300ms ease;
+}
+
+.cert-yt-card:hover .cert-visual-img,
+.cert-yt-card:hover .cert-visual-svg,
+.cert-yt-card:focus-within .cert-visual-img,
+.cert-yt-card:focus-within .cert-visual-svg {
+  transform: scale(1.04);
+  filter: brightness(0.72);
+}
+
+/* Hover / Focus Scrim revealing only Certificate Name */
+.cert-hover-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.25rem;
+  background: linear-gradient(
+    to top,
+    rgba(2, 6, 23, 0.94) 0%,
+    rgba(2, 6, 23, 0.62) 48%,
+    rgba(2, 6, 23, 0.12) 100%
+  );
+  opacity: 0;
+  transition: opacity 240ms var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.cert-image-trigger:hover .cert-hover-scrim,
+.cert-image-trigger:focus-visible .cert-hover-scrim,
+.cert-yt-card:hover .cert-hover-scrim,
+.cert-yt-card:focus-within .cert-hover-scrim {
+  opacity: 1;
+}
+
+.cert-hover-content {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  transform: translateY(10px);
+  transition: transform 280ms var(--ease-out-expo);
+}
+
+.cert-yt-card:hover .cert-hover-content,
+.cert-yt-card:focus-within .cert-hover-content {
+  transform: translateY(0);
+}
+
+.cert-hover-name {
+  font-family: var(--font-display);
+  font-size: clamp(0.98rem, 1.5vw, 1.125rem);
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.cert-hover-open {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: rgba(34, 211, 238, 0.2);
+  border: 1px solid rgba(34, 211, 238, 0.5);
+  color: #22d3ee;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+@media (min-width: 680px) {
+  .certifications-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1080px) {
+  .certifications-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
