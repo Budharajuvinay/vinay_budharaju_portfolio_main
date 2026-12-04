@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
 import About from './components/About.jsx';
@@ -6,12 +6,13 @@ import Education from './components/Education.jsx';
 import Experience from './components/Experience.jsx';
 import Skills from './components/Skills.jsx';
 import Projects from './components/Projects.jsx';
-import ProjectDetailPage from './components/ProjectDetailPage.jsx';
 import Certifications from './components/Certifications.jsx';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
 import { projectsData } from './data/portfolioData.js';
 import { useCardLighting } from './utils/useCardLighting.js';
+
+const ProjectDetailPage = lazy(() => import('./components/ProjectDetailPage.jsx'));
 
 function getProjectIdFromHash() {
   if (typeof window === 'undefined') return null;
@@ -89,11 +90,13 @@ export default function App() {
 
       <main id="main-content" className="portfolio-main">
         {selectedProjectId ? (
-          <ProjectDetailPage
-            projectId={selectedProjectId}
-            onBackToProjects={() => handleNavigateSection('projects')}
-            onSelectProject={handleOpenProject}
-          />
+          <Suspense fallback={null}>
+            <ProjectDetailPage
+              projectId={selectedProjectId}
+              onBackToProjects={() => handleNavigateSection('projects')}
+              onSelectProject={handleOpenProject}
+            />
+          </Suspense>
         ) : (
           <>
             <Hero />
